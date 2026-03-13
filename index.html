@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luminos Peptides — Precision Peptides for Serious Research</title>
+<meta name="description" content="Research-grade peptides with 99%+ purity. HPLC verified, third-party COA on every batch. BPC-157, TB-500, Semaglutide, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--white:#ffffff;--off-white:#f8f9fb;--light-gray:#f0f2f5;--border:#e4e7ec;
+--text-muted:#7a8499;--text-body:#3d4452;--text-dark:#111827;
+--accent:#2563eb;--accent-light:#eff4ff;--accent-hover:#1d4ed8;--success:#059669;
+--font-head:'Space Grotesk',sans-serif;--font-body:'Plus Jakarta Sans',sans-serif;--font-mono:'JetBrains Mono',monospace;
+--ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text-body);background:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* Grain overlay */
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+}
+
+/* Scroll progress bar */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:10001;width:0;transition:none}
+
+/* ===== ANNOUNCEMENT BAR ===== */
+.announcement{background:var(--text-dark);color:var(--white);text-align:center;padding:10px 16px;font-size:13px;font-weight:500;letter-spacing:0.02em}
+.announcement span{opacity:0.5;margin:0 10px}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--text-dark);text-decoration:none;letter-spacing:-0.02em}
+.nav-logo em{font-style:normal;color:var(--accent);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:var(--text-body);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cart{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--white);padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:background 0.2s}
+.nav-cart:hover{background:var(--accent-hover)}
+.nav-cart svg{width:18px;height:18px}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-dark);border-radius:2px;transition:all 0.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--white);z-index:999;padding:32px 24px;flex-direction:column;gap:24px}
+.mobile-menu.active{display:flex}
+.mobile-menu a{font-size:18px;font-weight:600;color:var(--text-dark);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--border)}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:100px 24px 80px;background:var(--white);overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;
+background-image:radial-gradient(circle,var(--border) 1px,transparent 1px);
+background-size:32px 32px;opacity:0.5;pointer-events:none}
+.hero-inner{position:relative;max-width:900px;margin:0 auto;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);color:var(--accent);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;margin-bottom:28px;font-family:var(--font-mono);letter-spacing:0.03em}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse-dot 2s ease infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero h1{font-family:var(--font-head);font-size:clamp(40px,6vw,72px);font-weight:700;color:var(--text-dark);line-height:1.05;letter-spacing:-0.03em;margin-bottom:20px}
+.hero h1 .reveal-line{display:block;overflow:hidden}
+.hero h1 .reveal-text{display:block;transform:translateY(110%);transition:transform 0.8s var(--ease)}
+.hero h1 .reveal-text.visible{transform:translateY(0)}
+.hero p{font-size:18px;color:var(--text-muted);max-width:560px;margin:0 auto 36px;line-height:1.7}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--white);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all 0.25s var(--ease);font-family:var(--font-body)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.25)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text-dark);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;border:2px solid var(--border);cursor:pointer;transition:all 0.25s var(--ease);font-family:var(--font-body)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* Stats row */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:700px;margin:0 auto}
+.hero-stat{text-align:center}
+.hero-stat .stat-num{font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+.hero-stat .stat-label{font-size:13px;color:var(--text-muted);font-weight:500}
+
+/* ===== SECTIONS ===== */
+section{padding:96px 24px}
+section.alt{background:var(--off-white)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
+.section-title{font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--text-dark);letter-spacing:-0.02em;margin-bottom:16px;line-height:1.15}
+.section-subtitle{font-size:16px;color:var(--text-muted);max-width:520px;line-height:1.7;margin-bottom:48px}
+
+/* Fade-up animation */
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESEARCH NAVIGATOR ===== */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.cat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all 0.4s var(--ease);
+opacity:0;transform:scale(0.85);position:relative;overflow:hidden}
+.cat-card.visible{opacity:1;transform:scale(1)}
+.cat-card:hover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,0.1),0 8px 24px rgba(0,0,0,0.06);transform:scale(1.03)}
+.cat-icon{width:48px;height:48px;border-radius:12px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px}
+.cat-card h3{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--text-dark)}
+
+/* ===== PRODUCTS ===== */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.product-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px 24px;transition:all 0.4s var(--ease);
+opacity:0;transform:translateY(30px);display:flex;flex-direction:column}
+.product-card.visible{opacity:1;transform:translateY(0)}
+.product-card:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.product-tag{display:inline-block;background:var(--accent-light);color:var(--accent);font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;margin-bottom:14px;font-family:var(--font-mono);letter-spacing:0.02em}
+.product-card h3{font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+.product-code{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-bottom:10px}
+.product-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;flex:1}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.product-price{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--text-dark)}
+.btn-add{background:var(--accent);color:var(--white);border:none;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+.btn-add:hover{background:var(--accent-hover);transform:translateY(-1px)}
+
+/* ===== QUALITY ===== */
+.quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.quality-point{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);
+opacity:0;transform:translateX(-40px);transition:all 0.6s var(--ease)}
+.quality-point.visible{opacity:1;transform:translateX(0)}
+.quality-num{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--accent);min-width:32px;padding-top:2px}
+.quality-point h4{font-family:var(--font-head);font-size:16px;font-weight:600;color:var(--text-dark);margin-bottom:4px}
+.quality-point p{font-size:14px;color:var(--text-muted);line-height:1.6}
+.quality-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:48px;text-align:center}
+.quality-big-num{font-family:var(--font-head);font-size:80px;font-weight:700;color:var(--text-dark);line-height:1;letter-spacing:-0.04em}
+.quality-big-num .pct{font-size:48px;color:var(--accent)}
+.quality-visual p{font-size:15px;color:var(--text-muted);margin-top:8px}
+.quality-visual .sub{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-top:16px;letter-spacing:0.05em}
+
+/* ===== HOW IT WORKS ===== */
+.steps-container{position:relative;max-width:700px;margin:0 auto}
+.steps-line{position:absolute;left:23px;top:48px;bottom:48px;width:2px;background:var(--border)}
+.steps-line-fill{width:100%;height:0;background:var(--accent);transition:height 1.2s var(--ease)}
+.step{display:flex;gap:28px;padding:32px 0;position:relative;opacity:0;transform:translateY(30px);transition:all 0.6s var(--ease)}
+.step.visible{opacity:1;transform:translateY(0)}
+.step-circle{width:48px;height:48px;min-width:48px;border-radius:50%;background:var(--accent-light);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--accent);z-index:1}
+.step h3{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:6px}
+.step p{font-size:15px;color:var(--text-muted);line-height:1.7}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.testimonial-card{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:28px;opacity:0;transform:translateY(30px);transition:all 0.6s var(--ease)}
+.testimonial-card.visible{opacity:1;transform:translateY(0)}
+.testimonial-card p{font-size:15px;color:var(--text-body);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--accent)}
+.testimonial-name{font-weight:600;font-size:14px;color:var(--text-dark)}
+.testimonial-role{font-size:12px;color:var(--text-muted)}
+.testimonial-stars{color:#f59e0b;font-size:14px;letter-spacing:2px;margin-bottom:12px}
+
+/* ===== CTA ===== */
+.cta-section{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-hover) 100%);padding:96px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 2px 2px,rgba(255,255,255,0.08) 1px,transparent 0);background-size:40px 40px}
+.cta-section h2{font-family:var(--font-head);font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--white);margin-bottom:16px;letter-spacing:-0.02em;position:relative}
+.cta-section p{color:rgba(255,255,255,0.85);font-size:17px;margin-bottom:36px;position:relative}
+.btn-white{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--accent);padding:16px 32px;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:all 0.25s var(--ease);font-family:var(--font-body);position:relative}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--text-dark);color:rgba(255,255,255,0.7);padding:72px 24px 32px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand .footer-logo{font-family:var(--font-head);font-size:22px;font-weight:700;color:var(--white);margin-bottom:12px}
+.footer-brand .footer-logo em{font-style:normal;color:var(--accent)}
+.footer-brand p{font-size:14px;line-height:1.7;max-width:280px}
+.footer h4{font-family:var(--font-head);font-size:14px;font-weight:600;color:var(--white);margin-bottom:16px;letter-spacing:0.02em}
+.footer ul{list-style:none}
+.footer ul li{margin-bottom:10px}
+.footer ul a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;transition:color 0.2s}
+.footer ul a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-disclaimer{font-size:12px;color:rgba(255,255,255,0.4);max-width:500px;line-height:1.6}
+.footer-credit{font-size:11px;color:rgba(255,255,255,0.25);font-family:var(--font-mono)}
+.footer-credit a{color:rgba(255,255,255,0.35);text-decoration:none}
+.footer-credit a:hover{color:rgba(255,255,255,0.6)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links,.nav-cart-desktop{display:none}
+  .hamburger{display:flex}
+  .hero{padding:64px 24px 56px}
+  .hero h1{font-size:36px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:16px}
+  .categories-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:1fr}
+  .quality-grid{grid-template-columns:1fr;gap:40px}
+  .quality-visual{order:-1}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  section{padding:64px 20px}
+  .steps-container{padding-left:0}
+}
+@media(max-width:480px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .categories-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Announcement Bar -->
+<div class="announcement">
+  Free shipping on orders $100+ <span>|</span> Research Use Only
+</div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Luminos<em>Peptides</em></a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#quality">Quality</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#" class="nav-cart nav-cart-desktop">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+      Cart (0)
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#research" onclick="closeMobile()">Research</a>
+  <a href="#quality" onclick="closeMobile()">Quality</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#" class="btn-primary" style="text-align:center;margin-top:16px">Cart (0)</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Research Grade — For Scientific Use Only</div>
+    <h1>
+      <span class="reveal-line"><span class="reveal-text" id="r1">Precision Peptides</span></span>
+      <span class="reveal-line"><span class="reveal-text" id="r2">for Serious Research</span></span>
+    </h1>
+    <p>Pharmaceutical-grade compounds verified to 99%+ purity. Every batch tested, every certificate available. Trusted by 10,000+ researchers worldwide.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Browse Compounds <span style="font-size:18px">→</span></a>
+      <a href="#quality" class="btn-secondary">View Lab Reports</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num" data-target="99" data-suffix="%+">0</div>
+        <div class="stat-label">Purity</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" data-target="8" data-suffix="">0</div>
+        <div class="stat-label">Compounds</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" data-target="24" data-suffix="h">0</div>
+        <div class="stat-label">Same-Day Ship</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" data-target="10" data-suffix="k+">0</div>
+        <div class="stat-label">Researchers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Navigator -->
+<section class="alt" id="research">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Research Areas</div>
+      <div class="section-title">Explore by Category</div>
+      <div class="section-subtitle">Navigate our catalog by your area of research interest.</div>
+    </div>
+    <div class="categories-grid" id="cat-grid">
+      <div class="cat-card"><div class="cat-icon">🧬</div><h3>Recovery &amp; Repair</h3></div>
+      <div class="cat-card"><div class="cat-icon">⚖️</div><h3>Metabolic &amp; Weight</h3></div>
+      <div class="cat-card"><div class="cat-icon">🧠</div><h3>Cognitive &amp; Focus</h3></div>
+      <div class="cat-card"><div class="cat-icon">🕰️</div><h3>Longevity &amp; Anti-Aging</h3></div>
+      <div class="cat-card"><div class="cat-icon">🌙</div><h3>Sleep &amp; Stress</h3></div>
+      <div class="cat-card"><div class="cat-icon">💪</div><h3>Performance &amp; Growth</h3></div>
+      <div class="cat-card"><div class="cat-icon">❤️</div><h3>Sexual Health</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Featured Compounds</div>
+      <div class="section-title">Research-Grade Peptides</div>
+      <div class="section-subtitle">Every compound HPLC verified and shipped with a Certificate of Analysis.</div>
+    </div>
+    <div class="products-grid" id="prod-grid">
+      <div class="product-card">
+        <span class="product-tag">Recovery &amp; Repair</span>
+        <h3>BPC-157</h3>
+        <div class="product-code">Body Protection Compound</div>
+        <p class="product-desc">Tissue healing &amp; gut repair research. Pentadecapeptide derived from gastric juice proteins.</p>
+        <div class="product-bottom">
+          <span class="product-price">$54.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Recovery &amp; Repair</span>
+        <h3>TB-500</h3>
+        <div class="product-code">Thymosin Beta-4</div>
+        <p class="product-desc">Recovery &amp; inflammation research. Naturally occurring peptide involved in tissue repair and angiogenesis.</p>
+        <div class="product-bottom">
+          <span class="product-price">$59.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Metabolic &amp; Weight</span>
+        <h3>Semaglutide</h3>
+        <div class="product-code">GLP-1 Receptor Agonist</div>
+        <p class="product-desc">Metabolic &amp; weight management research. Glucagon-like peptide-1 analog for metabolic studies.</p>
+        <div class="product-bottom">
+          <span class="product-price">$79.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Metabolic &amp; Weight</span>
+        <h3>Tirzepatide</h3>
+        <div class="product-code">Dual GIP/GLP-1 Agonist</div>
+        <p class="product-desc">Advanced metabolic research. Dual incretin receptor agonist for glucose and weight studies.</p>
+        <div class="product-bottom">
+          <span class="product-price">$89.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Performance &amp; Growth</span>
+        <h3>Ipamorelin / CJC-1295</h3>
+        <div class="product-code">GH Secretagogue Stack</div>
+        <p class="product-desc">Growth hormone secretagogue research. Synergistic stack for GH pulse and GHRH studies.</p>
+        <div class="product-bottom">
+          <span class="product-price">$69.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Sexual Health</span>
+        <h3>PT-141</h3>
+        <div class="product-code">Bremelanotide</div>
+        <p class="product-desc">Sexual health research. Melanocortin receptor agonist for arousal pathway studies.</p>
+        <div class="product-bottom">
+          <span class="product-price">$64.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Cognitive &amp; Focus</span>
+        <h3>Semax</h3>
+        <div class="product-code">Nootropic Peptide</div>
+        <p class="product-desc">Cognitive &amp; neuroprotection research. Synthetic ACTH analog with neurotrophic activity.</p>
+        <div class="product-bottom">
+          <span class="product-price">$49.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <span class="product-tag">Longevity &amp; Anti-Aging</span>
+        <h3>Epithalon</h3>
+        <div class="product-code">Telomerase Activator</div>
+        <p class="product-desc">Longevity &amp; anti-aging research. Tetrapeptide studied for telomerase activation and pineal gland regulation.</p>
+        <div class="product-bottom">
+          <span class="product-price">$44.99</span>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quality Assurance -->
+<section class="alt" id="quality">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label">Quality Assurance</div>
+      <div class="section-title">Science You Can Trust</div>
+      <div class="section-subtitle">Every step of our process is designed for maximum purity and consistency.</div>
+    </div>
+    <div class="quality-grid">
+      <div>
+        <div class="quality-point" data-delay="0">
+          <span class="quality-num">01</span>
+          <div><h4>99%+ Purity</h4><p>Every compound verified via high-performance liquid chromatography (HPLC) analysis.</p></div>
+        </div>
+        <div class="quality-point" data-delay="100">
+          <span class="quality-num">02</span>
+          <div><h4>Third-Party COA</h4><p>Independent Certificate of Analysis included with every batch. Full transparency, always.</p></div>
+        </div>
+        <div class="quality-point" data-delay="200">
+          <span class="quality-num">03</span>
+          <div><h4>Lyophilized &amp; Sealed</h4><p>Freeze-dried and nitrogen-sealed for maximum stability and shelf life.</p></div>
+        </div>
+        <div class="quality-point" data-delay="300">
+          <span class="quality-num">04</span>
+          <div><h4>GMP-Adjacent Manufacturing</h4><p>Produced in facilities following Good Manufacturing Practice standards.</p></div>
+        </div>
+        <div class="quality-point" data-delay="400">
+          <span class="quality-num">05</span>
+          <div><h4>Same-Day Shipping</h4><p>Orders placed before 2 PM EST ship the same business day, every time.</p></div>
+        </div>
+        <div class="quality-point" data-delay="500">
+          <span class="quality-num">06</span>
+          <div><h4>Secure Checkout</h4><p>256-bit SSL encryption. Your data and transactions are always protected.</p></div>
+        </div>
+      </div>
+      <div class="quality-visual fade-up">
+        <div class="quality-big-num"><span id="purity-counter">0</span><span class="pct">%</span></div>
+        <p>Average Batch Purity</p>
+        <div class="sub">HPLC VERIFIED · THIRD-PARTY TESTED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="about">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-label">How It Works</div>
+      <div class="section-title">From Order to Lab in 3 Steps</div>
+      <div class="section-subtitle" style="margin-left:auto;margin-right:auto">A streamlined process designed for researchers who value speed and reliability.</div>
+    </div>
+    <div class="steps-container">
+      <div class="steps-line"><div class="steps-line-fill" id="line-fill"></div></div>
+      <div class="step" data-delay="0">
+        <div class="step-circle">1</div>
+        <div>
+          <h3>Select Your Compounds</h3>
+          <p>Browse our catalog of 8 research-grade peptides. Each listing includes full specifications, purity data, and research applications.</p>
+        </div>
+      </div>
+      <div class="step" data-delay="200">
+        <div class="step-circle">2</div>
+        <div>
+          <h3>Secure Checkout</h3>
+          <p>Complete your order with 256-bit encrypted payment processing. All orders include a Certificate of Analysis at no additional cost.</p>
+        </div>
+      </div>
+      <div class="step" data-delay="400">
+        <div class="step-circle">3</div>
+        <div>
+          <h3>Receive &amp; Research</h3>
+          <p>Same-day shipping on orders before 2 PM EST. Temperature-controlled packaging ensures compound integrity on arrival.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="alt">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="section-label">Testimonials</div>
+      <div class="section-title">Trusted by Researchers</div>
+      <div class="section-subtitle" style="margin-left:auto;margin-right:auto">See what the scientific community is saying about Luminos Peptides.</div>
+    </div>
+    <div class="testimonials-grid" id="test-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"The purity on these BPC-157 vials is consistently above 99.2%. Best supplier I've worked with in 6 years of research."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DR</div>
+          <div><div class="testimonial-name">Dr. R. Mitchell</div><div class="testimonial-role">Biomedical Research Lab</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Same-day shipping is a game changer. We needed Semaglutide for a time-sensitive study and Luminos delivered — literally."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SK</div>
+          <div><div class="testimonial-name">Dr. S. Kim</div><div class="testimonial-role">Metabolic Research Institute</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"COA documentation is thorough and the lyophilized product arrives in perfect condition. Exactly what a serious lab needs."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JL</div>
+          <div><div class="testimonial-name">J. Lawson, PhD</div><div class="testimonial-role">Neuroscience Department</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="fade-up">Start Your Research Today</h2>
+  <p class="fade-up">Join 10,000+ researchers using Luminos Peptides for breakthrough science.</p>
+  <a href="#products" class="btn-white fade-up">Browse All Compounds <span style="font-size:18px">→</span></a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Luminos<em>Peptides</em></div>
+        <p>Precision peptides for serious research. Every compound verified, every batch certified.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">BPC-157</a></li>
+          <li><a href="#">TB-500</a></li>
+          <li><a href="#">Semaglutide</a></li>
+          <li><a href="#">Tirzepatide</a></li>
+          <li><a href="#">Ipamorelin / CJC-1295</a></li>
+          <li><a href="#">PT-141</a></li>
+          <li><a href="#">Semax</a></li>
+          <li><a href="#">Epithalon</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Research Library</a></li>
+          <li><a href="#">Lab Reports</a></li>
+          <li><a href="#">Dosing Guides</a></li>
+          <li><a href="#">Storage Instructions</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-disclaimer">⚠️ For research purposes only. Not for human consumption. All products are sold strictly for in-vitro research and laboratory use. By purchasing, you agree to our terms of service.</div>
+      <div class="footer-credit">© 2026 Luminos Peptides · Website by <a href="#">Corner Digital Group</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== Scroll Progress =====
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / h * 100) + '%';
+});
+
+// ===== Mobile Menu =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+function closeMobile() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ===== Hero Text Reveal =====
+setTimeout(() => document.getElementById('r1').classList.add('visible'), 200);
+setTimeout(() => document.getElementById('r2').classList.add('visible'), 450);
+
+// ===== Counter Animation =====
+function animateCounter(el, target, suffix, duration = 1500) {
+  let start = 0;
+  const startTime = performance.now();
+  function tick(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(eased * target);
+    el.textContent = current + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ===== Purity Counter =====
+let purityDone = false;
+function animatePurity() {
+  if (purityDone) return;
+  purityDone = true;
+  const el = document.getElementById('purity-counter');
+  let start = performance.now();
+  function tick(now) {
+    const p = Math.min((now - start) / 2000, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    const val = (e * 99.7).toFixed(1);
+    el.textContent = val;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ===== Intersection Observer =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+
+      // Fade-ups
+      if (el.classList.contains('fade-up')) {
+        el.classList.add('visible');
+      }
+
+      // Category cards stagger
+      if (el.id === 'cat-grid') {
+        el.querySelectorAll('.cat-card').forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 100);
+        });
+      }
+
+      // Product cards stagger
+      if (el.id === 'prod-grid') {
+        el.querySelectorAll('.product-card').forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 80);
+        });
+      }
+
+      // Quality points stagger
+      if (el.classList.contains('quality-point')) {
+        const delay = parseInt(el.dataset.delay) || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+      }
+
+      // Steps stagger
+      if (el.classList.contains('step')) {
+        const delay = parseInt(el.dataset.delay) || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+      }
+
+      // Testimonials stagger
+      if (el.id === 'test-grid') {
+        el.querySelectorAll('.testimonial-card').forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 150);
+        });
+      }
+
+      // Purity counter
+      if (el.classList.contains('quality-visual')) {
+        animatePurity();
+      }
+
+      // Stats counter
+      if (el.classList.contains('hero-stats')) {
+        el.querySelectorAll('.stat-num').forEach(num => {
+          const target = parseInt(num.dataset.target);
+          const suffix = num.dataset.suffix;
+          animateCounter(num, target, suffix);
+        });
+      }
+
+      // Timeline line fill
+      if (el.id === 'line-fill-trigger') {
+        document.getElementById('line-fill').style.height = '100%';
+      }
+
+      observer.unobserve(el);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+// Observe elements
+document.querySelectorAll('.fade-up, .quality-point, .step').forEach(el => observer.observe(el));
+['cat-grid', 'prod-grid', 'test-grid'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+document.querySelectorAll('.quality-visual').forEach(el => observer.observe(el));
+document.querySelectorAll('.hero-stats').forEach(el => observer.observe(el));
+
+// Timeline trigger — observe the steps container
+const stepsContainer = document.querySelector('.steps-container');
+if (stepsContainer) {
+  const trigger = document.createElement('div');
+  trigger.id = 'line-fill-trigger';
+  trigger.style.position = 'absolute';
+  trigger.style.top = '0';
+  trigger.style.width = '1px';
+  trigger.style.height = '1px';
+  stepsContainer.style.position = 'relative';
+  stepsContainer.appendChild(trigger);
+  observer.observe(trigger);
+}
+</script>
+</body>
+</html>
